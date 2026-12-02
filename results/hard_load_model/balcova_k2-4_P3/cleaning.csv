@@ -1,0 +1,14 @@
+action,pharmacy_id,name,region,region_from,detail
+coords_from_duty_list,3108,CANDAN ECZANESİ,BALÇOVA,BALÇOVA,"38.39539, 27.06184"
+dropped_no_coords,66,TÜZÜN  ECZANESİ,NARLIDERE,NARLIDERE,
+region_from_duty_list,1419,TAMER ECZANESİ,BALÇOVA 2,İNCİRALTI,İNCİRALTI -> BALÇOVA 2
+region_from_duty_list,1983,İNCİRALTI ECZANESİ,BALÇOVA 2,İNCİRALTI,İNCİRALTI -> BALÇOVA 2
+dropped_old_record,601,AKINCI,NARLIDERE,NARLIDERE,"old-format record, never on duty"
+dropped_old_record,663,BALÇOVA İPEK,BALÇOVA,BALÇOVA,"old-format record, never on duty"
+dropped_old_record,707,AHMET NECAT,BALÇOVA,BALÇOVA,"old-format record, never on duty"
+dropped_old_record,777,NARLI,NARLIDERE,NARLIDERE,"old-format record, never on duty"
+dropped_old_record,822,EREN,NARLIDERE,NARLIDERE,"old-format record, never on duty"
+dropped_old_record,1476,ELÇİ,BALÇOVA,BALÇOVA,"old-format record, never on duty"
+dropped_old_record,1539,YENİ,BALÇOVA,BALÇOVA,"old-format record, never on duty"
+dropped_duplicate,1983,İNCİRALTI ECZANESİ,BALÇOVA 2,BALÇOVA 2,same pharmacy as id 563
+dropped_old_name,1785,USLU ECZANESİ,NARLIDERE,NARLIDERE,same shop (door 291B) as on-duty ÖZDEMİR ECZANESİ (id 3230)

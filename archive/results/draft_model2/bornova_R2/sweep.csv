@@ -1,0 +1,4 @@
+P,T,P_star,mu,D_star,D_proven,E_star,E_proven,G_star,G_proven,stage4_mip_gap,stage1_seconds,stage2_seconds,stage3_seconds,stage4_seconds,days,P_min,P_max,P_mean,ideal_gap,G_min,rho,gaps_le_3,load_min,load_max,load_range,load_dev,duties_per_year_min,duties_per_year_max,never_on_duty,uncovered_pharmacy_days,days_with_uncovered,access_mean_km,access_worst_km
+4,78,3,1.902,6,True,146.2,True,11,True,0.07677413342329152,1,3,18,312,78,4,4,4.0,41.0,11,0.268,0,1,7,6,146.2,4.7,32.8,0,0,0,0.749,1.996
+5,48,3,1.463,2,True,105.66,True,16,True,0.13216771018490797,1,2,6,307,48,5,5,5.0,32.8,16,0.488,0,1,3,2,105.66,7.6,22.8,0,0,0,0.671,1.984
+6,32,3,1.171,1,True,46.44,True,16,True,0.09457308928816975,0,4,3,305,32,6,6,6.0,27.33,16,0.585,0,1,2,1,46.44,11.4,22.8,0,0,0,0.574,1.973

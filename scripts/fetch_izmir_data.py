@@ -10,7 +10,8 @@ Sources
   https://www.izmireczaciodasi.org.tr/nobetci-eczaneler
   Only a sliding window is served: roughly yesterday .. end of next month. Past
   schedules disappear, so re-run this script (at least monthly) to accumulate history;
-  new rows are merged into the existing CSV, never overwritten.
+  new days are merged into the existing CSV; a day that is fetched again is
+  replaced by the chamber's current list (it revises published days).
 
 Usage
 -----
@@ -127,6 +128,9 @@ def fetch_duty(start: dt.date, end: dt.date, pause: float = 1.0) -> Path:
         if not rows and day > dt.date.today():
             print("no data beyond this date (outside published window); stopping")
             break
+        if rows:  # the chamber revises published days: its current list replaces ours
+            for k in [k for k in existing if k[0] == day.isoformat()]:
+                del existing[k]
         for r in rows:
             existing[(r["date"], r["region"], r["name"])] = r
         day += dt.timedelta(days=1)

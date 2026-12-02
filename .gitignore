@@ -31,3 +31,6 @@ gurobi.log
 .claude/
 .vscode/
 .idea/
+
+# Report (LaTeX sources)
+report/

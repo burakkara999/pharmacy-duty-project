@@ -1,0 +1,13 @@
+{
+  "name": "balcova",
+  "regions": [
+    "BALÇOVA",
+    "BALÇOVA 2",
+    "NARLIDERE"
+  ],
+  "R": 1.5,
+  "model": "draft_model3",
+  "factor": 3.0,
+  "tol": 0.1,
+  "g0": 2
+}

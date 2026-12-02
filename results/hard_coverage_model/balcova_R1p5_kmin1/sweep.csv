@@ -1,0 +1,2 @@
+T,kmin,g0,P_star,Pbar,S_star,S_bound,S_proven,mip_gap,rms_per_year,seconds,days,P_min,P_max,P_mean,ideal_gap,G_min,rho,gaps_le_3,load_min,load_max,load_range,load_dev,load_sq_sum,load_cv,load_gini,duties_per_year_min,duties_per_year_max,alpha_rel,never_on_duty,uncovered_pharmacy_days,days_with_uncovered,access_mean_km,access_worst_km
+52,1,1,3,3.096,495,489.0,False,0.0121,18.8,300,52,3,4,3.1,22.29,1,0.045,16,1,6,5,66.67,495,0.564,0.274,7.0,42.1,0.038,0,0,0,0.653,1.497

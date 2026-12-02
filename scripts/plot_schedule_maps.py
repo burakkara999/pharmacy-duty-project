@@ -5,13 +5,14 @@ service radius R, a thin line from each pharmacy to its nearest on-duty pharmacy
 (as a cross) any pharmacy with no on-duty pharmacy within R. All pages share the same
 extent, so days can be compared by flipping pages.
 
-    python scripts/plot_schedule_maps.py results/bornova_R2 --P 4       # model schedule
-    python scripts/plot_schedule_maps.py results/bornova_R2 --P 4 5 6   # several
-    python scripts/plot_schedule_maps.py results/bornova_R2 --real      # current plan
-    python scripts/plot_schedule_maps.py results/bornova_R2 --all       # real + every P
+    python scripts/plot_schedule_maps.py archive/results/draft_model1/bornova_R2 --P 4       # draft-model schedule
+    python scripts/plot_schedule_maps.py archive/results/draft_model1/bornova_R2 --P 4 5 6   # several
+    python scripts/plot_schedule_maps.py archive/results/draft_model1/bornova_R2 --real      # current plan
+    python scripts/plot_schedule_maps.py archive/results/draft_model1/bornova_R2 --all       # real + every P
+    python scripts/plot_schedule_maps.py results/hard_coverage_model/balcova_R1p5_kmin1 --T 26   # hard-coverage model, |T|=26
 
-The instance (regions, R) is read from <result dir>/meta.json, written by run_sweep.py.
-Output: <result dir>/maps_P<P>.pdf or maps_real.pdf.
+The instance (regions, R) is read from <result dir>/meta.json, written by the run_*.py scripts.
+Output: <result dir>/maps_P<P>.pdf, maps_T<T>.pdf (hard-coverage model) or maps_real.pdf.
 """
 
 from __future__ import annotations
@@ -121,9 +122,18 @@ def available_P(result_dir: Path) -> list[int]:
                   for f in result_dir.glob("schedule_P*.csv"))
 
 
-def schedule_job(inst: Instance, result_dir: Path, P: int | None):
-    """(X, page labels, title kind, output path, plan summary) for the real plan (P=None)
-    or for the model schedule with daily count P."""
+def schedule_job(inst: Instance, result_dir: Path, P: int | None, T: int | None = None):
+    """(X, page labels, title kind, output path, plan summary) for the real plan (P=None,
+    T=None), the model schedule with daily count P, or the hard-coverage schedule with cycle
+    length T."""
+    if T is not None:
+        path = result_dir / f"schedule_T{T}.csv"
+        if not path.exists():
+            sys.exit(f"No hard-coverage schedule for T={T} in {result_dir}.")
+        X = load_model_schedule(inst, path)
+        labels = [f"Döngü günü {t + 1} / {T}" for t in range(T)]
+        return (X, labels, f"Hard-coverage model, |T| = {T}", result_dir / f"maps_T{T}.pdf",
+                evaluate(inst, X, True))
     if P is None:
         X, dates, _ = load_real_schedule(inst)
         labels = [f"{d}  {WEEKDAYS_TR[dt.date.fromisoformat(d).weekday()]}" for d in dates]
@@ -131,7 +141,7 @@ def schedule_job(inst: Instance, result_dir: Path, P: int | None):
     path = result_dir / f"schedule_P{P}.csv"
     if not path.exists():
         sys.exit(f"No model schedule for P={P} in {result_dir}. "
-                 f"Available P: {available_P(result_dir) or 'none'} (run_sweep.py starts at "
+                 f"Available P: {available_P(result_dir) or 'none'} (the sweep starts at "
                  f"the smallest P for which every pharmacy can be on duty).")
     X = load_model_schedule(inst, path)
     T = X.shape[1]
@@ -191,6 +201,7 @@ def main() -> None:
     p.add_argument("result_dir", type=Path)
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--P", type=int, nargs="+", help="model schedule(s) schedule_P<P>.csv")
+    src.add_argument("--T", type=int, nargs="+", help="hard-coverage schedule(s) schedule_T<T>.csv")
     src.add_argument("--real", action="store_true", help="the current (real) schedule")
     src.add_argument("--all", action="store_true",
                      help="the real schedule and every model schedule in the folder")
@@ -199,7 +210,15 @@ def main() -> None:
     a = p.parse_args()
 
     meta = json.loads((a.result_dir / "meta.json").read_text())
-    inst = build_instance(meta["regions"], meta["R"], meta["name"])
+    # folders written before the data cleaning were solved on the raw pharmacy list
+    inst = build_instance(meta["regions"], meta["R"], meta["name"],
+                          clean=meta.get("clean", False))
+    if a.T:
+        for T in a.T:
+            X, labels, kind, out, summary = schedule_job(inst, a.result_dir, None, T)
+            write_pdf(inst, meta["regions"], X, labels, kind, out, summary,
+                      not a.no_lines, a.days)
+        return
     if a.all:
         Ps = [None] + available_P(a.result_dir)
     elif a.real:

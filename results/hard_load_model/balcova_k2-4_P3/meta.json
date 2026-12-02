@@ -1,0 +1,20 @@
+{
+  "name": "balcova",
+  "regions": [
+    "BALÇOVA",
+    "BALÇOVA 2",
+    "NARLIDERE"
+  ],
+  "R": 1.5,
+  "R_role": "reference only",
+  "model": "hard_load_model",
+  "clean": true,
+  "kmin": 2,
+  "Kmax": 4,
+  "g0": 1,
+  "Pmax": 3,
+  "step": 0.0,
+  "feas_time_limit": 60,
+  "time_limit": 300.0,
+  "gap": 0.0001
+}
